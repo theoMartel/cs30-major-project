@@ -85,7 +85,8 @@ function movePlayer() {
 
   if (keyIsDown("s")) {
     if (wallLocation.south) {
-      let playerStep = Math.floor(playerLocationY + 0.5);
+      let playerStep = Math.floor(playerLocationY + 0.9);
+      console.log(playerStep);
       if (playerLocationY <= playerStep) {
         gridLocationY -= speed;
       }
