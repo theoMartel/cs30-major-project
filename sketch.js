@@ -234,6 +234,7 @@ function startText() {
 
 //Checks collsion with startbutton
 function pressPlay() {
+
   let hit = false;
   hit = collidePointRect(mouseX,mouseY, startButtonX,startButtonY,startButtonWidth, startButtonHeight);
   if(hit) {
