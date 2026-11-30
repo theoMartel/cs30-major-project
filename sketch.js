@@ -23,13 +23,19 @@ let speed = 10;
 let levelOne = [];
 let cols;
 let rows;
-let levelSize = 100;
+let levelSize = 30;
 let groundTile;
 const TILE_SIZE = 150;
 let gridLocationX = -(levelSize/2* TILE_SIZE);
 let gridLocationY = -(levelSize/2 * TILE_SIZE);
 let playerLocationX;
 let playerLocationY;
+let wallLocation = {
+  south: false,
+  north: false,
+  east: false,
+  west: false,
+};
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -59,7 +65,9 @@ function draw() {
   fill("white");
   text(gridLocationX, 50,50);
   text(gridLocationY, 80,50);
-  text(gridLocationX - (player.x - TILE_SIZE/2), 50,80);
+  text(round(playerLocationX,2), 50,80);
+  text(round(playerLocationY,2), 90, 80);
+  text(wallLocation.south, 100,100);
 }
 
 
@@ -82,20 +90,41 @@ function movePlayer() {
     if (keyIsDown("d")) {
       gridLocationX -= speed;
     }
+  playerLocationX =-1 * (gridLocationX - (player.x - TILE_SIZE/2)) / TILE_SIZE;
+  playerLocationY = -1 * (gridLocationY - (player.y - TILE_SIZE/2)) / TILE_SIZE;
+
+  if (levelOne[round(playerLocationY) + 1][round(playerLocationX)] === 1) {
+    wallLocation.south = true;
+  }
+  else {
+    wallLocation.south = false;
+  }
+
   if (keyIsDown("s")) {
-    gridLocationY -= speed;
+    if (wallLocation.south) {
+      let playerStep = Math.floor(playerLocationY + 0.5);
+      if (playerLocationY <= playerStep) {
+        gridLocationY -= speed;
+      }
+    }
+    else {
+      gridLocationY -= speed;
+    }
   }
   if (keyIsDown("w")) {
+
     gridLocationY += speed;
   }
   if (keyIsDown("a")) {
+
     gridLocationX += speed;
   }
   if (keyIsDown("d")) {
     gridLocationX -= speed;
   }
-  playerLocationX = Math.floor(gridLocationX/TILE_SIZE -playerLocationX);
 }
+
+
 
 function drawPlayer() {
   fill("red");
@@ -116,6 +145,16 @@ function generateTiles(cols,rows) {
         else {
           array[y].push(1);
         }
+  let array = [];
+  for (let y = 0; y < rows; y++) {
+    array.push([]);
+    for (let x = 0; x < cols; x++) {
+      let colour = random(100);
+      if (colour < 85) {
+        array[y].push(0);
+      }
+      else {
+        array[y].push(1);
       }
     }
     return array;
