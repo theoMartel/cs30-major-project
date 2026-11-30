@@ -73,6 +73,23 @@ function draw() {
 
 
 function movePlayer() {
+  if(gameState === "play") {
+
+    if (keyIsDown("s")) {
+      if (levelOne[-1 * gridLocationY][-1 * gridLocationX] !== 1) {
+        gridLocationY -= speed;
+  
+      }
+    }
+    if (keyIsDown("w")) {
+      gridLocationY += speed;
+    }
+    if (keyIsDown("a")) {
+      gridLocationX += speed;
+    }
+    if (keyIsDown("d")) {
+      gridLocationX -= speed;
+    }
   playerLocationX =-1 * (gridLocationX - (player.x - TILE_SIZE/2)) / TILE_SIZE;
   playerLocationY = -1 * (gridLocationY - (player.y - TILE_SIZE/2)) / TILE_SIZE;
 
@@ -116,6 +133,19 @@ function drawPlayer() {
 }
 
 function generateTiles(cols,rows) {
+  if(gameState === "play") {
+
+    let array = [];
+    for (let y = 0; y < rows; y++) {
+      array.push([]);
+      for (let x = 0; x < cols; x++) {
+        let colour = random(100);
+        if (colour < 75) {
+          array[y].push(0);
+        }
+        else {
+          array[y].push(1);
+        }
   let array = [];
   for (let y = 0; y < rows; y++) {
     array.push([]);
@@ -128,16 +158,25 @@ function generateTiles(cols,rows) {
         array[y].push(1);
       }
     }
+    return array;
   }
-  return array;
 }
 
 function drawTiles() {
-  for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < cols; x++) {
-      if (levelOne[y][x] === 1) {
-        fill("black");
-        square(x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE);
+  if(gameState === "play"); {
+
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        if (levelOne[y][x] === 1) {
+          fill("black");
+          square(x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE);
+        }
+        else {
+          fill("white");
+          image(groundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+          text(x,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY);
+        }
+        
       }
       else {
         fill("white");
@@ -167,6 +206,7 @@ function startScreen() {
     drawTiles();
     movePlayer();
     drawPlayer();
+    pressPlay();
   }
 }
 
@@ -196,6 +236,11 @@ function startText() {
 //Checks collsion with startbutton
 function pressPlay() {
   let hit = false;
+  hit = collidePointRect(mouseX,mouseY, startButtonX,startButtonY,startButtonWidth, startButtonHeight);
+  if(hit) {
+    gameState = "startAnimation";
+    console.log("hit");
+  }
 
   hit = collidePointRect(mouseX,mouseY);
 }
