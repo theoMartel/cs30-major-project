@@ -17,6 +17,8 @@ let startButtonHeight;
 let startFont;
 let menuScreen;
 let groundTile;
+let otherGroundTile;
+let wallTile;
 
 //Game State Variables
 let gameState = "play";
@@ -67,6 +69,9 @@ async function setup() {
   
   groundTile = await loadImage("groundTile.png");
 
+  otherGroundTile = await loadImage("otherGroundTile.png");
+
+  wallTile = await loadImage("wallTile.png");
 }
 
 //Draw Function
@@ -188,9 +193,20 @@ function generateTiles(cols,rows) {
       for (let x = 0; x < cols; x++) {
         let colour = random(100);
         if (colour < 85) {
-          array[y].push(0);
+          let tileType = random(100);
+          if (tileType < 75) {
+            array[y].push(0);
+
+          }
+          else {
+            array[y].push(0.1);
+          }
         }
         else {
+          array[y].push(1);
+        }
+        if (x === 0 || y === 0 || x === cols - 1 || y === rows - 1) {
+          array[y].pop();
           array[y].push(1);
         }
       }
@@ -207,16 +223,14 @@ function drawTiles() {
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
         if (levelOne[y][x] === 1) {
-          fill("black");
-          square(x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE);
+          image(wallTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+        }
+        else  if (levelOne[y][x] === 0) {
+          image(groundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
         }
         else {
-          fill("black");
-          image(groundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
-          text(x,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY);
-          text (y, x * TILE_SIZE + gridLocationX + 20, y * TILE_SIZE + gridLocationY);
+          image(otherGroundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
         }
-        
       }
       
     }
