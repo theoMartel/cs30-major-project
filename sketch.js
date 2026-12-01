@@ -1,5 +1,5 @@
 // CompSci 30 Final Major Project
-// Your Name
+// Ryley & Theo
 // Date
 //
 // Extra for Experts:
@@ -13,6 +13,13 @@ let startButtonY;
 let startButtonWidth;
 let startButtonHeight;
 
+//Animation Rectangle Variables
+let animationRectX;
+let animationRectY;
+let animationRectHeight;
+let animationRectWidth;
+let animationSpeed = 12;
+
 //Loading Assets
 let startFont;
 let menuScreen;
@@ -21,7 +28,7 @@ let otherGroundTile;
 let wallTile;
 
 //Game State Variables
-let gameState = "play";
+let gameState = "startScreen";
 
 //Player Variables
 let player = {
@@ -275,7 +282,7 @@ function startText() {
   let startTextX = width/2;
   let startTextY = height/2 + 10;
 
-  textureMode(CENTER);
+  textMode(CENTER);
   fill("Black");
   textSize(35);
   text("Press Play", startTextX, startTextY);
@@ -285,8 +292,14 @@ function startText() {
 function pressPlay() {
 
   let hit = false;
-  hit = collidePointRect(mouseX,mouseY, startButtonX,startButtonY,startButtonWidth, startButtonHeight);
-  if (hit) {
+
+  animationRectX = startButtonX;
+  animationRectY = startButtonY;
+  animationRectHeight = startButtonHeight;
+  animationRectWidth = startButtonWidth;
+
+  hit = collidePointRect(mouseX,mouseY,startButtonX - startButtonWidth/2,startButtonY - startButtonHeight/2,startButtonWidth,startButtonHeight);
+  if (hit && mouseIsPressed) {
     gameState = "startAnimation";
     startAnimation();
     console.log("hit");
@@ -297,9 +310,15 @@ function pressPlay() {
 //Plays the start animation
 function startAnimation() {
   if(gameState === "startAnimation") {
-    if(startButtonHeight <= height && startButtonWidth <= width) {
-      startButtonHeight++;
-      startButtonWidth++;
+    image(menuScreen,0, 0, width, height);
+    fill('#9B5CFF')
+    rect(animationRectX, animationRectY, animationRectWidth, animationRectHeight);
+
+    if(animationRectHeight <= height) {
+      animationRectHeight += animationSpeed;
+    }
+    if(animationRectWidth <= width) {
+      animationRectWidth += animationSpeed;
     }
   }
 }
