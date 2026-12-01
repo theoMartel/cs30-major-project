@@ -5,32 +5,40 @@
 // Extra for Experts:
 // - describe what you did to take this project "above and beyond"
 
+// GLOBAL VARIABLES
+
+//Start Button Variables
 let startButtonX;
 let startButtonY;
 let startButtonWidth;
 let startButtonHeight;
 
+//Loading Assets
 let startFont;
 let menuScreen;
+let groundTile;
+
+//Game State Variables
 let gameState = "play";
 
+//Player Variables
 let player = {
   x: 0,
   y: 0,
   size: 50,
 };
 let speed = 10;
+let playerLocationX;
+let playerLocationY;
+
+//Grid Variables
 let levelOne = [];
 let cols;
 let rows;
 let levelSize = 30;
-let groundTile;
 const TILE_SIZE = 150;
 let gridLocationX = -(levelSize/2* TILE_SIZE);
 let gridLocationY = -(levelSize/2 * TILE_SIZE);
-let playerLocationX;
-let playerLocationY;
-
 let wallLocation = {
   south: false,
   north: false,
@@ -38,6 +46,7 @@ let wallLocation = {
   west: false,
 };
 
+//Setup Function
 async function setup() {
   createCanvas(windowWidth, windowHeight);
   cols = levelSize;
@@ -60,14 +69,16 @@ async function setup() {
 
 }
 
+//Draw Function
 function draw() {
   background(220);
   startScreen();
+  startAnimation();
   fill("white");
 }
 
 
-
+//Function that moves player based off what key is being pressed
 function movePlayer() {
   if(gameState === "play") {
 
@@ -162,13 +173,13 @@ function movePlayer() {
   }
 }
 
-
-
+//Creates Player
 function drawPlayer() {
   fill("red");
   circle(player.x,player.y,player.size);
 }
 
+//Generates tile locations in array
 function generateTiles(cols,rows) {
   if(gameState === "play") {
     let array = [];
@@ -189,9 +200,7 @@ function generateTiles(cols,rows) {
   }
 }
 
-
-
-
+//Draws tiles based off Array
 function drawTiles() {
   if(gameState === "play"){
 
@@ -226,12 +235,12 @@ function startScreen() {
 
     startButton();
     startText();
+    pressPlay();
   }
   else {
     drawTiles();
     movePlayer();
     drawPlayer();
-    pressPlay();
   }
 }
 
@@ -258,12 +267,26 @@ function startText() {
   text("Press Play", startTextX, startTextY);
 }
 
+//Function that detect when start button is pressed
 function pressPlay() {
+
   let hit = false;
   hit = collidePointRect(mouseX,mouseY, startButtonX,startButtonY,startButtonWidth, startButtonHeight);
   if (hit) {
     gameState = "startAnimation";
+    startAnimation();
     console.log("hit");
   }
 
 }
+
+//Plays the start animation
+function startAnimation() {
+  if(gameState === "startAnimation") {
+    if(startButtonHeight <= height && startButtonWidth <= width) {
+      startButtonHeight++;
+      startButtonWidth++;
+    }
+  }
+}
+
