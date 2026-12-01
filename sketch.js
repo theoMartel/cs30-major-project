@@ -30,6 +30,7 @@ let gridLocationX = -(levelSize/2* TILE_SIZE);
 let gridLocationY = -(levelSize/2 * TILE_SIZE);
 let playerLocationX;
 let playerLocationY;
+
 let wallLocation = {
   south: false,
   north: false,
@@ -63,13 +64,6 @@ function draw() {
   background(220);
   startScreen();
   fill("white");
-  text(gridLocationX, 50,50);
-  text(gridLocationY, 80,50);
-
-  text(round(playerLocationX,2), 50,80); //player location
-  text(round(playerLocationY,2), 90, 80);
-
-  text(wallLocation.south, 100,100);
 }
 
 
@@ -80,37 +74,91 @@ function movePlayer() {
     playerLocationX =-1 * (gridLocationX - (player.x - TILE_SIZE/2)) / TILE_SIZE;
     playerLocationY = -1 * (gridLocationY - (player.y - TILE_SIZE/2)) / TILE_SIZE;
 
-    if (levelOne[round(playerLocationY) + 1][round(playerLocationX)] === 1) {
+    // find out where the walls are
+    if (levelOne[floor(playerLocationY) + 1][round(playerLocationX)] === 1) {
       wallLocation.south = true;
     }
     else {
       wallLocation.south = false;
     }
-  
+    if (levelOne[ceil(playerLocationY) - 1][round(playerLocationX)] === 1) {
+      wallLocation.north = true;
+    }
+    else {
+      wallLocation.north = false;
+    }
 
-    if (keyIsDown("s")) {
-      if (wallLocation.south) {
-        let wall = Math.round(playerLocationY) + 0.5;
-        console.log(wall);
-        if (playerLocationY) {}
+    if (levelOne[round(playerLocationY)][floor(playerLocationX) + 1] === 1) {
+      wallLocation.east = true;
+    }
+    else {
+      wallLocation.east = false;
+    }
+
+    if (levelOne[round(playerLocationY)][ceil(playerLocationX) - 1] === 1) {
+      wallLocation.west = true;
+    }
+    else {
+      wallLocation.west = false;
+    }
+
+
+  
+    if (wallLocation.south) {
+      if (keyIsDown("s")) {
+        if (!(playerLocationY + 0.2 >= floor(playerLocationY) + 0.5)) {
+          gridLocationY -= speed;
+        }
+      }
+    }
+    else {
+      if (keyIsDown("s")) {
         gridLocationY -= speed;
       }
-      else {
-        gridLocationY -= speed;
+    }
+
+    if (wallLocation.north) {
+      if (keyIsDown("w")) {
+        if (!(playerLocationY - 0.2 <= ceil(playerLocationY) - 0.5)) {
+          gridLocationY += speed;
+        }
       }
     }
+    else {
+      if (keyIsDown("w")) {
+        gridLocationY += speed;
+      }
+    }
+
+    if (wallLocation.east) {
+      if (keyIsDown("d")) {
+        if (!(playerLocationX + 0.2 >= floor(playerLocationX) + 0.5)) {
+          gridLocationX -= speed;
+        }
+      }
+
+    }
+    else {
+      if (keyIsDown("d")) {
+        gridLocationX -= speed;
+      }
+    }
+
+    if (wallLocation.west) {
+      if (keyIsDown("a")) {
+        if (!(playerLocationX - 0.2 <= ceil(playerLocationX) - 0.5)) {
+          gridLocationX += speed;
+        }
+      }
+
+    }
+    else {
+      if (keyIsDown("a")) {
+        gridLocationX += speed;
+      }
+    }
+    
   
-    if (keyIsDown("w")) {
-
-      gridLocationY += speed;
-    }
-    if (keyIsDown("a")) {
-
-      gridLocationX += speed;
-    }
-    if (keyIsDown("d")) {
-      gridLocationX -= speed;
-    }
   }
 }
 
