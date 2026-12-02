@@ -309,17 +309,29 @@ function pressPlay() {
 
 //Plays the start animation
 function startAnimation() {
+
+let loadingDoneHeight = false;
+let loadingDoneWidth = false;
+
   if(gameState === "startAnimation") {
     image(menuScreen,0, 0, width, height);
-    fill('#9B5CFF')
+    fill('#9B5CFF');
     rect(animationRectX, animationRectY, animationRectWidth, animationRectHeight);
 
     if(animationRectHeight <= height) {
-      animationRectHeight += animationSpeed;
+      animationRectHeight += animationSpeed; 
+      loadingDoneHeight = true;
     }
     if(animationRectWidth <= width) {
       animationRectWidth += animationSpeed;
+      loadingDoneWidth = true;
     }
   }
+
+if(loadingDoneHeight && loadingDoneWidth) {
+  console.log(gameState);
+  gameState = "play";
+}
+
 }
 
