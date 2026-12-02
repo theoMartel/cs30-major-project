@@ -25,6 +25,7 @@ let startFont;
 let menuScreen;
 let groundTile;
 let otherGroundTile;
+let cactusGroundTile;
 let wallTile;
 
 //Game State Variables
@@ -44,7 +45,7 @@ let playerLocationY;
 let levelOne = [];
 let cols;
 let rows;
-let levelSize = 100;
+let levelSize = 500;
 const TILE_SIZE = 150;
 let gridLocationX = -(levelSize/2* TILE_SIZE);
 let gridLocationY = -(levelSize/2 * TILE_SIZE);
@@ -77,6 +78,8 @@ async function setup() {
   groundTile = await loadImage("groundTile.png");
 
   otherGroundTile = await loadImage("otherGroundTile.png");
+
+  cactusGroundTile = await loadImage("cactusGroundTile.png");
 
   wallTile = await loadImage("wallTile.png");
 }
@@ -201,9 +204,12 @@ function generateTiles(cols,rows) {
         let colour = random(100);
         if (colour < 85) {
           let tileType = random(100);
-          if (tileType < 75) {
+          if (tileType < 65) {
             array[y].push(0);
 
+          }
+          else if (tileType > 98) {
+            array[y].push(0.2);
           }
           else {
             array[y].push(0.1);
@@ -238,8 +244,11 @@ function drawTiles() {
           else  if (levelOne[y][x] === 0) {
             image(groundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
-          else {
+          else  if (levelOne[y][x] === 0.1) {
             image(otherGroundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+          }
+          else {
+            image(cactusGroundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
         }
       }
