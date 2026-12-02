@@ -44,7 +44,7 @@ let playerLocationY;
 let levelOne = [];
 let cols;
 let rows;
-let levelSize = 1000;
+let levelSize = 100;
 const TILE_SIZE = 150;
 let gridLocationX = -(levelSize/2* TILE_SIZE);
 let gridLocationY = -(levelSize/2 * TILE_SIZE);
@@ -314,9 +314,6 @@ function pressPlay() {
 //Plays the start animation
 function startAnimation() {
 
-let loadingDoneHeight = false;
-let loadingDoneWidth = false;
-
   if(gameState === "startAnimation") {
     image(menuScreen,0, 0, width, height);
     fill('#9B5CFF');
@@ -324,18 +321,12 @@ let loadingDoneWidth = false;
 
     if(animationRectHeight <= height) {
       animationRectHeight += animationSpeed; 
-      loadingDoneHeight = true;
     }
     if(animationRectWidth <= width) {
       animationRectWidth += animationSpeed;
-      loadingDoneWidth = true;
     }
   }
 
-if(loadingDoneHeight && loadingDoneWidth) {
-  console.log(gameState);
-  gameState = "play";
-}
 
 }
 
