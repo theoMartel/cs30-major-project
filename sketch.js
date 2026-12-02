@@ -28,7 +28,7 @@ let otherGroundTile;
 let wallTile;
 
 //Game State Variables
-let gameState = "startScreen";
+let gameState = "play";
 
 //Player Variables
 let player = {
@@ -44,7 +44,7 @@ let playerLocationY;
 let levelOne = [];
 let cols;
 let rows;
-let levelSize = 30;
+let levelSize = 1000;
 const TILE_SIZE = 150;
 let gridLocationX = -(levelSize/2* TILE_SIZE);
 let gridLocationY = -(levelSize/2 * TILE_SIZE);
@@ -229,14 +229,18 @@ function drawTiles() {
 
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
-        if (levelOne[y][x] === 1) {
-          image(wallTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
-        }
-        else  if (levelOne[y][x] === 0) {
-          image(groundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
-        }
-        else {
-          image(otherGroundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+        let locationX = x * TILE_SIZE + gridLocationX;
+        let locationY =  y * TILE_SIZE + gridLocationY;
+        if (locationX <= width && locationX >= -TILE_SIZE && locationY <= height && locationY >= -TILE_SIZE) {
+          if (levelOne[y][x] === 1) {
+            image(wallTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+          }
+          else  if (levelOne[y][x] === 0) {
+            image(groundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+          }
+          else {
+            image(otherGroundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+          }
         }
       }
       
@@ -311,7 +315,7 @@ function pressPlay() {
 function startAnimation() {
   if(gameState === "startAnimation") {
     image(menuScreen,0, 0, width, height);
-    fill('#9B5CFF')
+    fill('#9B5CFF');
     rect(animationRectX, animationRectY, animationRectWidth, animationRectHeight);
 
     if(animationRectHeight <= height) {
