@@ -28,7 +28,7 @@ let otherGroundTile;
 let wallTile;
 
 //Game State Variables
-let gameState = "play";
+let gameState = "startScreen";
 
 //Player Variables
 let player = {
@@ -44,7 +44,7 @@ let playerLocationY;
 let levelOne = [];
 let cols;
 let rows;
-let levelSize = 100;
+let levelSize = 300;
 const TILE_SIZE = 150;
 let gridLocationX = -(levelSize/2* TILE_SIZE);
 let gridLocationY = -(levelSize/2 * TILE_SIZE);
@@ -60,7 +60,6 @@ async function setup() {
   createCanvas(windowWidth, windowHeight);
   cols = levelSize;
   rows = levelSize;
-  levelOne = generateTiles(levelSize,levelSize);
 
   player.y = height/2;
   player.x = width/2;
@@ -85,8 +84,11 @@ async function setup() {
 function draw() {
   background(220);
   startScreen();
-  startAnimation();
+  if (gameState === "startAnimation") {
+    startAnimation();
+  }
   fill("white");
+  console.log(gameState);
 }
 
 
@@ -311,7 +313,7 @@ function pressPlay() {
 
 }
 
-//Plays the start animation
+//Plays the start animation and changes game state
 function startAnimation() {
 
   if(gameState === "startAnimation") {
@@ -326,7 +328,12 @@ function startAnimation() {
       animationRectWidth += animationSpeed;
     }
   }
+  if(animationRectHeight >= height && animationRectWidth >= width) {
+    gameState = "play";
+    cols = levelSize;
+    rows = levelSize;
+    levelOne = generateTiles(levelSize,levelSize);
 
-
+  }
 }
 
