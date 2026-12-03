@@ -70,17 +70,16 @@ async function setup() {
   playerLocationX = gridLocationX;
   playerLocationY = gridLocationY;
 
+  
+  //Loading Images
   menuScreen = await loadImage("mainScreen.jpg");
+  groundTile = await loadImage("groundTile.png");
+  otherGroundTile = await loadImage("otherGroundTile.png");
+  cactusGroundTile = await loadImage("cactusGroundTile.png");
+  wallTile = await loadImage("wallTile.png");
 
   startFont = await loadFont("startFont.ttf");
   
-  groundTile = await loadImage("groundTile.png");
-
-  otherGroundTile = await loadImage("otherGroundTile.png");
-
-  cactusGroundTile = await loadImage("cactusGroundTile.png");
-
-  wallTile = await loadImage("wallTile.png");
 }
 
 //Draw Function
