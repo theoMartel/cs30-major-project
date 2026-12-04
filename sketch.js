@@ -23,9 +23,10 @@ let animationSpeed = 12;
 //Loading Assets
 let startFont;
 let menuScreen;
-let groundTile;
-let otherGroundTile;
-let cactusGroundTile;
+let redDustTile;
+let redDustTileTwo;
+let redDustTileThree;
+let redDustTileFour;
 let wallTile;
 
 //Game State Variables
@@ -37,11 +38,12 @@ let player = {
   y: 0,
   size: 50,
 };
-let speed = 10;
+let speed = 5;
 let playerLocationX;
 let playerLocationY;
 
 //Grid Variables
+let footsteps = [];
 let levelOne = [];
 let cols;
 let rows;
@@ -64,19 +66,16 @@ async function setup() {
 
   player.y = height/2;
   player.x = width/2;
-  gridLocationX += player.x - TILE_SIZE/2;
-  gridLocationY += player.y - TILE_SIZE/2;
 
-  playerLocationX = gridLocationX;
-  playerLocationY = gridLocationY;
 
   
   //Loading Images
   menuScreen = await loadImage("mainScreen.jpg");
-  groundTile = await loadImage("groundTile.png");
-  otherGroundTile = await loadImage("otherGroundTile.png");
-  cactusGroundTile = await loadImage("cactusGroundTile.png");
-  wallTile = await loadImage("wallTile.png");
+  redDustTile = await loadImage("red_dust_plain.png");
+  redDustTileTwo = await loadImage("red_dust_rock.png");
+  redDustTileThree = await loadImage("red_dust_plant.png");
+  redDustTileFour = await loadImage("red_dust_pebbles.png");
+  wallTile = await loadImage("ObstructionOne.png");
 
   startFont = await loadFont("startFont.ttf");
   
@@ -133,7 +132,7 @@ function movePlayer() {
   
     if (wallLocation.south) {
       if (keyIsDown("s")) {
-        if (!(playerLocationY + 0.2 >= floor(playerLocationY) + 0.5)) {
+        if (!(playerLocationY + TILE_SIZE/(5*TILE_SIZE) >= floor(playerLocationY) + 0.5)) {
           gridLocationY -= speed;
         }
       }
@@ -146,7 +145,7 @@ function movePlayer() {
 
     if (wallLocation.north) {
       if (keyIsDown("w")) {
-        if (!(playerLocationY - 0.2 <= ceil(playerLocationY) - 0.5)) {
+        if (!(playerLocationY - TILE_SIZE/(5*TILE_SIZE) <= ceil(playerLocationY) - 0.5)) {
           gridLocationY += speed;
         }
       }
@@ -159,7 +158,7 @@ function movePlayer() {
 
     if (wallLocation.east) {
       if (keyIsDown("d")) {
-        if (!(playerLocationX + 0.2 >= floor(playerLocationX) + 0.5)) {
+        if (!(playerLocationX + TILE_SIZE/(5*TILE_SIZE) >= floor(playerLocationX) + 0.5)) {
           gridLocationX -= speed;
         }
       }
@@ -173,7 +172,7 @@ function movePlayer() {
 
     if (wallLocation.west) {
       if (keyIsDown("a")) {
-        if (!(playerLocationX - 0.2 <= ceil(playerLocationX) - 0.5)) {
+        if (!(playerLocationX - TILE_SIZE/(5*TILE_SIZE) <= ceil(playerLocationX) - 0.5)) {
           gridLocationX += speed;
         }
       }
@@ -193,6 +192,7 @@ function movePlayer() {
 function drawPlayer() {
   fill("red");
   circle(player.x,player.y,player.size);
+
 }
 
 //Generates tile locations in array
@@ -204,16 +204,19 @@ function generateTiles(cols,rows) {
       for (let x = 0; x < cols; x++) {
         let colour = random(100);
         if (colour < 85) {
-          let tileType = random(100);
-          if (tileType < 65) {
+          let tileType = random(4);
+          if (tileType === 0) {
             array[y].push(0);
 
           }
-          else if (tileType > 98) {
+          else if (tileType === 1) {
+            array[y].push(0.1);
+          }
+          else if (tileType === 2) {
             array[y].push(0.2);
           }
           else {
-            array[y].push(0.1);
+            array[y].push(0.3);
           }
         }
         else {
@@ -243,13 +246,16 @@ function drawTiles() {
             image(wallTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
           else  if (levelOne[y][x] === 0) {
-            image(groundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+            image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
           else  if (levelOne[y][x] === 0.1) {
-            image(otherGroundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+            image(redDustTileTwo,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
-          else {
-            image(cactusGroundTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+          else  if (levelOne[y][x] === 0.2) {
+            image(redDustTileThree,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+          }
+          else if (levelOne[y][x] === 0.3) {
+            image(redDustTileFour,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
         }
       }
