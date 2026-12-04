@@ -13,6 +13,8 @@ let startButtonY;
 let startButtonWidth;
 let startButtonHeight;
 
+
+
 //Animation Rectangle Variables
 let animationRectX;
 let animationRectY;
@@ -72,7 +74,7 @@ async function setup() {
 
   
   //Loading Images
-  menuScreen = await loadImage("mainScreen.jpg");
+  menuScreen = await loadImage("mainScreen.png");
   groundTile = await loadImage("groundTile.png");
   otherGroundTile = await loadImage("otherGroundTile.png");
   cactusGroundTile = await loadImage("cactusGroundTile.png");
@@ -263,8 +265,10 @@ function startScreen() {
   if(gameState === "startScreen") {
     image(menuScreen,0, 0, width, height);
     textFont(startFont);
-    fill('#8F1728');
-    textSize(95);
+    strokeWeight(5);
+    stroke('#241044');
+    fill('#65DFFF');
+    textSize(85);
     textAlign(CENTER);
     text("PLANET EXPLORER", width/2, 150);
 
@@ -283,11 +287,13 @@ function startScreen() {
 function startButton() {
   startButtonX = width/2;
   startButtonY = height/2;
-  startButtonWidth = 300;
+  startButtonWidth = 275;
   startButtonHeight = 100;
 
   rectMode(CENTER);
-  fill('#9B5CFF');
+  fill('#5425A5');
+  stroke('#64D9FF');
+  strokeWeight(4);
   rect(startButtonX,startButtonY , startButtonWidth, startButtonHeight );
 }
 
@@ -297,8 +303,9 @@ function startText() {
   let startTextY = height/2 + 10;
 
   textMode(CENTER);
-  fill("Black");
+  fill("White");
   textSize(35);
+  noStroke();
   text("Press Play", startTextX, startTextY);
 }
 
@@ -326,7 +333,7 @@ function startAnimation() {
 
   if(gameState === "startAnimation") {
     image(menuScreen,0, 0, width, height);
-    fill('#9B5CFF');
+    fill('#5425A5');
     rect(animationRectX, animationRectY, animationRectWidth, animationRectHeight);
 
     if(animationRectHeight <= height) {
