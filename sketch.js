@@ -13,14 +13,20 @@ let startButtonY;
 let startButtonWidth;
 let startButtonHeight;
 
-
-
-//Animation Rectangle Variables
+//Start Animation Rectangle Variables
 let animationRectX;
 let animationRectY;
 let animationRectHeight;
 let animationRectWidth;
 let animationSpeed = 12;
+
+// Introduction Animation Variables
+let spaceshipX = 50;
+let spaceshipY = 225;
+let spaceshipSpeed;
+let spaceshipDistance = 0;
+let spaceshipWidth;
+let spaceshipHeight;
 
 //Loading Assets
 let startFont;
@@ -30,6 +36,8 @@ let redDustTileTwo;
 let redDustTileThree;
 let redDustTileFour;
 let wallTile;
+let introductionScene;
+let spaceship;
 
 //Game State Variables
 let gameState = "startScreen";
@@ -78,6 +86,8 @@ async function setup() {
   redDustTileThree = await loadImage("red_dust_plant.png");
   redDustTileFour = await loadImage("red_dust_pebbles.png");
   wallTile = await loadImage("ObstructionOne.png");
+  introductionScene = await loadImage("introductionScene.png");
+  spaceship = await loadImage("spaceship.png")
 
   startFont = await loadFont("startFont.ttf");
   
@@ -89,6 +99,14 @@ function draw() {
   startScreen();
   if (gameState === "startAnimation") {
     startAnimation();
+  }
+  if(gameState === "introduction") {
+    introductionAnimation();
+  }
+  if(gameState === "play") {
+    drawTiles();
+    movePlayer();
+    drawPlayer();
   }
   fill("white");
   console.log(gameState);
@@ -282,11 +300,6 @@ function startScreen() {
     startText();
     pressPlay();
   }
-  else {
-    drawTiles();
-    movePlayer();
-    drawPlayer();
-  }
 }
 
 // Cretes the play button for start screen
@@ -297,7 +310,7 @@ function startButton() {
   startButtonHeight = 100;
 
   rectMode(CENTER);
-  fill('#5425A5');
+  fill('#3a0794');
   stroke('#64D9FF');
   strokeWeight(4);
   rect(startButtonX,startButtonY , startButtonWidth, startButtonHeight );
@@ -329,7 +342,6 @@ function pressPlay() {
   if (hit && mouseIsPressed) {
     gameState = "startAnimation";
     startAnimation();
-    console.log("hit");
   }
 
 }
@@ -339,7 +351,7 @@ function startAnimation() {
 
   if(gameState === "startAnimation") {
     image(menuScreen,0, 0, width, height);
-    fill('#5425A5');
+    fill('#3a0794');
     rect(animationRectX, animationRectY, animationRectWidth, animationRectHeight);
 
     if(animationRectHeight <= height) {
@@ -350,11 +362,26 @@ function startAnimation() {
     }
   }
   if(animationRectHeight >= height && animationRectWidth >= width) {
-    gameState = "play";
+    gameState = "introduction";
     cols = levelSize;
     rows = levelSize;
     levelOne = generateTiles(levelSize,levelSize);
+    
 
   }
 }
 
+function introductionAnimation() {
+  spaceshipWidth = 405;
+  spaceshipHeight = 160;
+  spaceshipSpeed = 5;
+  if(gameState === "introduction") {
+    image(introductionScene, 0, 0, width, height);
+    image(spaceship,spaceshipX, spaceshipY, spaceshipWidth, spaceshipHeight);
+
+    if(spaceshipX < width/4) {
+      spaceshipX += spaceshipSpeed;
+    }
+
+  }
+}
