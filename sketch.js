@@ -72,7 +72,7 @@ async function setup() {
 
   
   //Loading Images
-  menuScreen = await loadImage("mainScreen.jpg");
+  menuScreen = await loadImage("mainScreen.png");
   redDustTile = await loadImage("red_dust_plain.png");
   redDustTileTwo = await loadImage("red_dust_rock.png");
   redDustTileThree = await loadImage("red_dust_plant.png");
