@@ -29,7 +29,15 @@ let redDustTile;
 let redDustTileTwo;
 let redDustTileThree;
 let redDustTileFour;
+let redBoulderOne;
+let redBoulderTwo;
+let redBoulderThree;
+let redBoulderFour;
 let wallTile;
+let playerUp;
+let playerDown;
+let playerLeft;
+let playerRight;
 
 //Game State Variables
 let gameState = "startScreen";
@@ -38,21 +46,23 @@ let gameState = "startScreen";
 let player = {
   x: 0,
   y: 0,
-  size: 50,
+  size: 100,
 };
 let speed = 5;
 let playerLocationX;
 let playerLocationY;
+let playerDirection = "east";
 
 //Grid Variables
 let footsteps = [];
 let levelOne = [];
 let cols;
 let rows;
-let levelSize = 500;
+let levelSize = 250;
 const TILE_SIZE = 150;
 let gridLocationX = -(levelSize/2* TILE_SIZE);
 let gridLocationY = -(levelSize/2 * TILE_SIZE);
+
 let wallLocation = {
   south: false,
   north: false,
@@ -72,12 +82,22 @@ async function setup() {
 
   
   //Loading Images
-  menuScreen = await loadImage("mainScreen.jpg");
+  menuScreen = await loadImage("mainScreen.png");
+
   redDustTile = await loadImage("red_dust_plain.png");
   redDustTileTwo = await loadImage("red_dust_rock.png");
   redDustTileThree = await loadImage("red_dust_plant.png");
   redDustTileFour = await loadImage("red_dust_pebbles.png");
-  wallTile = await loadImage("ObstructionOne.png");
+
+  redBoulderOne = await loadImage("redboulder_one.png");
+  redBoulderTwo = await loadImage("redboulder_two.png");
+  redBoulderThree = await loadImage("redboulder_three.png");
+  redBoulderFour = await loadImage("redboulder_four.png");
+
+  playerUp = await loadImage("spaceman_up_walk.png");
+  playerDown =  await loadImage("spaceman_down_walk.png");
+  playerRight =  await loadImage("spaceman_right_walk.png");
+  playerLeft =  await loadImage("spaceman_left_walk.png");
 
   startFont = await loadFont("startFont.ttf");
   
@@ -103,50 +123,27 @@ function movePlayer() {
     playerLocationY = -1 * (gridLocationY - (player.y - TILE_SIZE/2)) / TILE_SIZE;
 
     // find out where the walls are
-    if (levelOne[floor(playerLocationY) + 1][round(playerLocationX)] === 1) {
-      wallLocation.south = true;
-    }
-    else {
-      wallLocation.south = false;
-    }
-    if (levelOne[ceil(playerLocationY) - 1][round(playerLocationX)] === 1) {
-      wallLocation.north = true;
-    }
-    else {
-      wallLocation.north = false;
-    }
-
-    if (levelOne[round(playerLocationY)][floor(playerLocationX) + 1] === 1) {
-      wallLocation.east = true;
-    }
-    else {
-      wallLocation.east = false;
-    }
-
-    if (levelOne[round(playerLocationY)][ceil(playerLocationX) - 1] === 1) {
-      wallLocation.west = true;
-    }
-    else {
-      wallLocation.west = false;
-    }
+    findWalls();
 
 
-  
     if (wallLocation.south) {
       if (keyIsDown("s")) {
-        if (!(playerLocationY + TILE_SIZE/(5*TILE_SIZE) >= floor(playerLocationY) + 0.5)) {
+        playerDirection = "south";
+        if ((playerLocationY + TILE_SIZE/(5*TILE_SIZE)) <= floor(playerLocationY) + 0.5) {
           gridLocationY -= speed;
         }
       }
     }
     else {
       if (keyIsDown("s")) {
+        playerDirection = "south";
         gridLocationY -= speed;
       }
     }
 
     if (wallLocation.north) {
       if (keyIsDown("w")) {
+        playerDirection = "north";
         if (!(playerLocationY - TILE_SIZE/(5*TILE_SIZE) <= ceil(playerLocationY) - 0.5)) {
           gridLocationY += speed;
         }
@@ -154,12 +151,14 @@ function movePlayer() {
     }
     else {
       if (keyIsDown("w")) {
+        playerDirection = "north";
         gridLocationY += speed;
       }
     }
 
     if (wallLocation.east) {
       if (keyIsDown("d")) {
+        playerDirection = "east";
         if (!(playerLocationX + TILE_SIZE/(5*TILE_SIZE) >= floor(playerLocationX) + 0.5)) {
           gridLocationX -= speed;
         }
@@ -168,12 +167,14 @@ function movePlayer() {
     }
     else {
       if (keyIsDown("d")) {
+        playerDirection = "east";
         gridLocationX -= speed;
       }
     }
 
     if (wallLocation.west) {
       if (keyIsDown("a")) {
+        playerDirection = "west";
         if (!(playerLocationX - TILE_SIZE/(5*TILE_SIZE) <= ceil(playerLocationX) - 0.5)) {
           gridLocationX += speed;
         }
@@ -182,6 +183,7 @@ function movePlayer() {
     }
     else {
       if (keyIsDown("a")) {
+        playerDirection = "west";
         gridLocationX += speed;
       }
     }
@@ -192,8 +194,18 @@ function movePlayer() {
 
 //Creates Player
 function drawPlayer() {
-  fill("red");
-  circle(player.x,player.y,player.size);
+  if (playerDirection === "north") {
+    image(playerUp,player.x,player.y,player.size,player.size);
+  }
+  else if (playerDirection === "south") {
+    image(playerDown,player.x,player.y,player.size,player.size);
+  }
+  else if (playerDirection === "east") {
+    image(playerRight,player.x,player.y,player.size,player.size);
+  }
+  else if (playerDirection === "west") {
+    image(playerLeft,player.x,player.y,player.size,player.size);
+  }
 
 }
 
@@ -206,15 +218,15 @@ function generateTiles(cols,rows) {
       for (let x = 0; x < cols; x++) {
         let colour = random(100);
         if (colour < 85) {
-          let tileType = random(4);
-          if (tileType === 0) {
+          let tileType = random(100);
+          if (tileType < 55) {
             array[y].push(0);
 
           }
-          else if (tileType === 1) {
+          else if (tileType < 65) {
             array[y].push(0.1);
           }
-          else if (tileType === 2) {
+          else if (tileType < 75) {
             array[y].push(0.2);
           }
           else {
@@ -222,7 +234,19 @@ function generateTiles(cols,rows) {
           }
         }
         else {
-          array[y].push(1);
+          let wallType = random(100);
+          if (wallType < 25) {
+            array[y].push(1);
+          }
+          else if (wallType < 50) {
+            array[y].push(2);
+          }
+          else if (wallType < 75) {
+            array[y].push(3);
+          }
+          else {
+            array[y].push(4);
+          }
         }
         if (x === 0 || y === 0 || x === cols - 1 || y === rows - 1) {
           array[y].pop();
@@ -245,7 +269,20 @@ function drawTiles() {
         let locationY =  y * TILE_SIZE + gridLocationY;
         if (locationX <= width && locationX >= -TILE_SIZE && locationY <= height && locationY >= -TILE_SIZE) {
           if (levelOne[y][x] === 1) {
-            image(wallTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+            // image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+            image(redBoulderOne,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+          }
+          else if (levelOne[y][x] === 2){
+            // image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+            image(redBoulderTwo,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+          }
+          else if (levelOne[y][x] === 3) {
+            // image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+            image(redBoulderThree,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+          }
+          else if (levelOne[y][x] === 4) {
+            // image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+            image(redBoulderFour,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
           else  if (levelOne[y][x] === 0) {
             image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
@@ -358,3 +395,35 @@ function startAnimation() {
   }
 }
 
+function findWalls() {
+
+  playerLocationX =-1 * (gridLocationX - (player.x - TILE_SIZE/2)) / TILE_SIZE;
+  playerLocationY = -1 * (gridLocationY - (player.y - TILE_SIZE/2)) / TILE_SIZE;
+  
+  if (levelOne[floor(playerLocationY) + 1][round(playerLocationX)] >= 1) {
+      wallLocation.south = true;
+    }
+    else {
+      wallLocation.south = false;
+    }
+    if (levelOne[ceil(playerLocationY) - 1][round(playerLocationX)] >= 1) {
+      wallLocation.north = true;
+    }
+    else {
+      wallLocation.north = false;
+    }
+
+    if (levelOne[round(playerLocationY)][floor(playerLocationX) + 1] >= 1) {
+      wallLocation.east = true;
+    }
+    else {
+      wallLocation.east = false;
+    }
+
+    if (levelOne[round(playerLocationY)][ceil(playerLocationX) - 1] >= 1) {
+      wallLocation.west = true;
+    }
+    else {
+      wallLocation.west = false;
+    }
+}
