@@ -23,8 +23,8 @@ let animationSpeed = 12;
 // Introduction Animation Variables
 let spaceshipX = 50;
 let spaceshipY = 225;
-let spaceshipSpeed;
-let spaceshipDistance = 0;
+let spaceshipSpeedX;
+let spaceshipSpeedY;
 let spaceshipWidth;
 let spaceshipHeight;
 
@@ -48,7 +48,7 @@ let introductionScene;
 let spaceship;
 
 //Game State Variables
-let gameState = "startScreen";
+let gameState = "play";
 
 //Player Variables  
 let player = {
@@ -124,11 +124,7 @@ function draw() {
   if(gameState === "introduction") {
     introductionAnimation();
   }
-  if(gameState === "play") {
-    drawTiles();
-    movePlayer();
-    drawPlayer();
-  }
+
   fill("white");
   console.log(gameState);
 }
@@ -338,6 +334,11 @@ function startScreen() {
     startText();
     pressPlay();
   }
+  else {
+    drawTiles();
+    movePlayer();
+    drawPlayer();
+  }
 }
 
 // Cretes the play button for start screen
@@ -444,14 +445,16 @@ function findWalls() {
 function introductionAnimation() {
   spaceshipWidth = 405;
   spaceshipHeight = 160;
-  spaceshipSpeed = 5;
+  spaceshipSpeedX = 2;
+  spaceshipSpeedY = 0.5;
+
   if(gameState === "introduction") {
     image(introductionScene, 0, 0, width, height);
     image(spaceship,spaceshipX, spaceshipY, spaceshipWidth, spaceshipHeight);
 
     if(spaceshipX < width/4) {
-      spaceshipX += spaceshipSpeed;
+      spaceshipX += spaceshipSpeedX;
+      spaceshipY += spaceshipSpeedY;
     }
-
   }
 }
