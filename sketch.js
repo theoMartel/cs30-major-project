@@ -48,7 +48,7 @@ let introductionScene;
 let spaceship;
 
 //Game State Variables
-let gameState = "play";
+let gameState = "startScreen";
 
 //Player Variables  
 let player = {
