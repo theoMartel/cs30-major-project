@@ -48,7 +48,7 @@ let introductionScene;
 let spaceship;
 
 //Game State Variables
-let gameState = "startScreen";
+let gameState = "play";
 
 //Player Variables  
 let player = {
@@ -84,10 +84,11 @@ async function setup() {
   cols = levelSize;
   rows = levelSize;
 
-  player.y = height/2;
-  player.x = width/2;
+  player.y =height/2 + 50;
+  player.x = width/2 + 50;
 
 
+  levelOne = generateTiles(levelSize,levelSize);
   
   //Loading Images
   menuScreen = await loadImage("mainScreen.png");
@@ -124,6 +125,12 @@ function draw() {
   if(gameState === "introduction") {
     introductionAnimation();
   }
+  else  {
+
+    drawTiles();
+    movePlayer();
+    drawPlayer();
+  }
 
   fill("white");
   console.log(gameState);
@@ -134,8 +141,8 @@ function draw() {
 function movePlayer() {
   if(gameState === "play") {
 
-    playerLocationX =-1 * (gridLocationX - (player.x - TILE_SIZE/2)) / TILE_SIZE;
-    playerLocationY = -1 * (gridLocationY - (player.y - TILE_SIZE/2)) / TILE_SIZE;
+    playerLocationX = (-1 * gridLocationX + (width/2 - TILE_SIZE/2)) / TILE_SIZE;
+    playerLocationY =( -1* gridLocationY + (height/2 - TILE_SIZE/2)) / TILE_SIZE;
 
     // find out where the walls are
     findWalls();
@@ -144,7 +151,7 @@ function movePlayer() {
     if (wallLocation.south) {
       if (keyIsDown("s")) {
         playerDirection = "south";
-        if ((playerLocationY + TILE_SIZE/(5*TILE_SIZE)) <= floor(playerLocationY) + 0.5) {
+        if ((playerLocationY + 0.5) <= floor(playerLocationY) + 0.5) {
           gridLocationY -= speed;
         }
       }
@@ -159,7 +166,7 @@ function movePlayer() {
     if (wallLocation.north) {
       if (keyIsDown("w")) {
         playerDirection = "north";
-        if (!(playerLocationY - TILE_SIZE/(5*TILE_SIZE) <= ceil(playerLocationY) - 0.5)) {
+        if ((playerLocationY - 0.5 >= ceil(playerLocationY) - 0.5)) {
           gridLocationY += speed;
         }
       }
