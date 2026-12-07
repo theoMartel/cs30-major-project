@@ -151,7 +151,7 @@ function movePlayer() {
     if (wallLocation.south) {
       if (keyIsDown("s")) {
         playerDirection = "south";
-        if (playerLocationY + 0.5 <= floor(playerLocationY) + 0.5) {
+        if (playerLocationY + 0.3 <= floor(playerLocationY) + 0.5) {
           gridLocationY -= speed;
         }
       }
@@ -166,7 +166,7 @@ function movePlayer() {
     if (wallLocation.north) {
       if (keyIsDown("w")) {
         playerDirection = "north";
-        if (playerLocationY - 0.5 >= ceil(playerLocationY) - 0.5) {
+        if (playerLocationY - 0.1 >= ceil(playerLocationY) - 0.5) {
           gridLocationY += speed;
         }
       }
@@ -181,7 +181,7 @@ function movePlayer() {
     if (wallLocation.east) {
       if (keyIsDown("d")) {
         playerDirection = "east";
-        if (!(playerLocationX + 0.5 >= floor(playerLocationX) + 0.5)) {
+        if (!(playerLocationX + 0.2 >= floor(playerLocationX) + 0.5)) {
           gridLocationX -= speed;
         }
       }
@@ -197,7 +197,7 @@ function movePlayer() {
     if (wallLocation.west) {
       if (keyIsDown("a")) {
         playerDirection = "west";
-        if (!(playerLocationX - 0.5 <= ceil(playerLocationX) - 0.5)) {
+        if (!(playerLocationX - 0.1 <= ceil(playerLocationX) - 0.5)) {
           gridLocationX += speed;
         }
       }
@@ -217,16 +217,16 @@ function movePlayer() {
 //Creates Player
 function drawPlayer() {
   if (playerDirection === "north") {
-    image(playerUp,player.x - 50,player.y - 50,player.size,player.size);
+    image(playerUp,player.x - playerUp.width/2,player.y - playerUp.width/2,player.size,player.size);
   }
   else if (playerDirection === "south") {
-    image(playerDown,player.x - 50,player.y - 50,player.size,player.size);
+    image(playerDown,player.x - playerUp.width/2,player.y - playerUp.width/2,player.size,player.size);
   }
   else if (playerDirection === "east") {
-    image(playerRight,player.x - 50,player.y - 50,player.size,player.size);
+    image(playerRight,player.x - playerUp.width/2,player.y - playerUp.width/2,player.size,player.size);
   }
   else if (playerDirection === "west") {
-    image(playerLeft,player.x - 50,player.y - 50,player.size,player.size);
+    image(playerLeft,player.x - playerUp.width/2,player.y - playerUp.width/2,player.size,player.size);
   }
 
 }
@@ -291,19 +291,19 @@ function drawTiles() {
         let locationY =  y * TILE_SIZE + gridLocationY;
         if (locationX <= width && locationX >= -TILE_SIZE && locationY <= height && locationY >= -TILE_SIZE) {
           if (levelOne[y][x] === 1) {
-            // image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+            image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
             image(redBoulderOne,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
           else if (levelOne[y][x] === 2){
-            // image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+            image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
             image(redBoulderTwo,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
           else if (levelOne[y][x] === 3) {
-            // image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+            image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
             image(redBoulderThree,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
           else if (levelOne[y][x] === 4) {
-            // image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+            image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
             image(redBoulderFour,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
           else  if (levelOne[y][x] === 0) {
