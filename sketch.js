@@ -84,8 +84,8 @@ async function setup() {
   cols = levelSize;
   rows = levelSize;
 
-  player.y =height/2 + 50;
-  player.x = width/2 + 50;
+  player.y =height/2;
+  player.x = width/2;
 
 
   levelOne = generateTiles(levelSize,levelSize);
@@ -109,7 +109,7 @@ async function setup() {
   playerLeft =  await loadImage("spaceman_left_walk.png");
   wallTile = await loadImage("ObstructionOne.png");
   introductionScene = await loadImage("introductionScene.png");
-  spaceship = await loadImage("spaceship.png")
+  spaceship = await loadImage("spaceship.png");
 
   startFont = await loadFont("startFont.ttf");
   
@@ -151,7 +151,7 @@ function movePlayer() {
     if (wallLocation.south) {
       if (keyIsDown("s")) {
         playerDirection = "south";
-        if ((playerLocationY + 0.5) <= floor(playerLocationY) + 0.5) {
+        if (playerLocationY + 0.5 <= floor(playerLocationY) + 0.5) {
           gridLocationY -= speed;
         }
       }
@@ -166,7 +166,7 @@ function movePlayer() {
     if (wallLocation.north) {
       if (keyIsDown("w")) {
         playerDirection = "north";
-        if ((playerLocationY - 0.5 >= ceil(playerLocationY) - 0.5)) {
+        if (playerLocationY - 0.5 >= ceil(playerLocationY) - 0.5) {
           gridLocationY += speed;
         }
       }
@@ -181,7 +181,7 @@ function movePlayer() {
     if (wallLocation.east) {
       if (keyIsDown("d")) {
         playerDirection = "east";
-        if (!(playerLocationX + TILE_SIZE/(5*TILE_SIZE) >= floor(playerLocationX) + 0.5)) {
+        if (!(playerLocationX + 0.5 >= floor(playerLocationX) + 0.5)) {
           gridLocationX -= speed;
         }
       }
@@ -197,7 +197,7 @@ function movePlayer() {
     if (wallLocation.west) {
       if (keyIsDown("a")) {
         playerDirection = "west";
-        if (!(playerLocationX - TILE_SIZE/(5*TILE_SIZE) <= ceil(playerLocationX) - 0.5)) {
+        if (!(playerLocationX - 0.5 <= ceil(playerLocationX) - 0.5)) {
           gridLocationX += speed;
         }
       }
@@ -217,16 +217,16 @@ function movePlayer() {
 //Creates Player
 function drawPlayer() {
   if (playerDirection === "north") {
-    image(playerUp,player.x,player.y,player.size,player.size);
+    image(playerUp,player.x - 50,player.y - 50,player.size,player.size);
   }
   else if (playerDirection === "south") {
-    image(playerDown,player.x,player.y,player.size,player.size);
+    image(playerDown,player.x - 50,player.y - 50,player.size,player.size);
   }
   else if (playerDirection === "east") {
-    image(playerRight,player.x,player.y,player.size,player.size);
+    image(playerRight,player.x - 50,player.y - 50,player.size,player.size);
   }
   else if (playerDirection === "west") {
-    image(playerLeft,player.x,player.y,player.size,player.size);
+    image(playerLeft,player.x - 50,player.y - 50,player.size,player.size);
   }
 
 }
@@ -423,31 +423,31 @@ function findWalls() {
   playerLocationY = -1 * (gridLocationY - (player.y - TILE_SIZE/2)) / TILE_SIZE;
   
   if (levelOne[floor(playerLocationY) + 1][round(playerLocationX)] >= 1) {
-      wallLocation.south = true;
-    }
-    else {
-      wallLocation.south = false;
-    }
-    if (levelOne[ceil(playerLocationY) - 1][round(playerLocationX)] >= 1) {
-      wallLocation.north = true;
-    }
-    else {
-      wallLocation.north = false;
-    }
+    wallLocation.south = true;
+  }
+  else {
+    wallLocation.south = false;
+  }
+  if (levelOne[ceil(playerLocationY) - 1][round(playerLocationX)] >= 1) {
+    wallLocation.north = true;
+  }
+  else {
+    wallLocation.north = false;
+  }
 
-    if (levelOne[round(playerLocationY)][floor(playerLocationX) + 1] >= 1) {
-      wallLocation.east = true;
-    }
-    else {
-      wallLocation.east = false;
-    }
+  if (levelOne[round(playerLocationY)][floor(playerLocationX) + 1] >= 1) {
+    wallLocation.east = true;
+  }
+  else {
+    wallLocation.east = false;
+  }
 
-    if (levelOne[round(playerLocationY)][ceil(playerLocationX) - 1] >= 1) {
-      wallLocation.west = true;
-    }
-    else {
-      wallLocation.west = false;
-    }
+  if (levelOne[round(playerLocationY)][ceil(playerLocationX) - 1] >= 1) {
+    wallLocation.west = true;
+  }
+  else {
+    wallLocation.west = false;
+  }
 }
 function introductionAnimation() {
   spaceshipWidth = 405;
