@@ -78,6 +78,57 @@ let wallLocation = {
   west: false,
 };
 
+// enemies
+let testEnemy;
+
+class Enemy {
+  constructor(x,y,speed,size) {
+    this.x = x;
+    this.y = y;
+    this.walkSpeed = speed;
+    this.chargeSpeed = speed*2;
+    this.size = size;
+    this.detectDistance = 300;
+    this.waitTime = 500;
+    this.sit = false;
+    this.direction = random(1,5);
+
+  }
+  display() {
+    fill("black");
+    circle(this.x * TILE_SIZE + gridLocationX,this.y * TILE_SIZE + gridLocationY,this.size);
+  }
+
+  wander() {
+    if (millis() > this.waitTime && this.sit === false) {
+      this.direction = floor(random(1,5));
+      this.waitTime += 1000;
+      this.sit = true;
+    }
+    if (this.sit === false) {
+      if (this.direction === 1) {
+        this.y -= this.walkSpeed;
+      }
+      else if (this.direction === 2) {
+        this.y += this.walkSpeed;
+      }
+      else if (this.direction === 3) {
+        this.x -= this.walkSpeed;
+      }
+      else {
+        this.x += this.walkSpeed;
+      }
+    }
+    else  if (this.sit === true) {
+      if (millis() > this.waitTime) {
+        this.sit = false;
+        this.waitTime += 2000;
+      }
+    }
+  }
+
+}
+
 //Setup Function
 async function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -86,7 +137,6 @@ async function setup() {
 
   player.y =height/2;
   player.x = width/2;
-
 
   levelOne = generateTiles(levelSize,levelSize);
   
@@ -113,6 +163,7 @@ async function setup() {
 
   startFont = await loadFont("startFont.ttf");
   
+  testEnemy = new Enemy(130,130,0.01,30);
 }
 
 //Draw Function
@@ -126,14 +177,13 @@ function draw() {
     introductionAnimation();
   }
   else  {
-
     drawTiles();
     movePlayer();
     drawPlayer();
+    testEnemy.wander();
+    testEnemy.display();
   }
 
-  fill("white");
-  console.log(gameState);
 }
 
 
