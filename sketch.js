@@ -48,7 +48,7 @@ let introductionScene;
 let spaceship;
 
 //Game State Variables
-let gameState = "startScreen";
+let gameState = "play";
 
 //Player Variables  
 let player = {
@@ -92,6 +92,8 @@ class Enemy {
     this.waitTime = 500;
     this.sit = false;
     this.direction = random(1,5);
+    this.angle = 0;
+    this.distance;
 
   }
   display() {
@@ -125,6 +127,25 @@ class Enemy {
         this.waitTime += 2000;
       }
     }
+  }
+  playerDistance() {
+    let screenX = this.x * TILE_SIZE + gridLocationX;
+    let screenY = this.x + TILE_SIZE + gridLocationY;
+    console.log(screenX,screenY);
+    return dist(screenX,screenY,player.x,player.y) < this.detectDistance;
+  }
+  
+  charge() {
+    let diffX = player.x - this.x;
+    let diffY = player.y - this.y;
+
+    this.angle = Math.atan2(diffY,diffX);
+    let dx = Math.cos(this.angle) * this.chargeSpeed;
+    let dy = Math.sin(this.angle) * this.chargeSpeed;
+
+    this.x += dx;
+    this.y += dy;
+    
   }
 
 }
@@ -180,7 +201,12 @@ function draw() {
     drawTiles();
     movePlayer();
     drawPlayer();
-    testEnemy.wander();
+    if (testEnemy.playerDistance()) {
+      testEnemy.charge();
+    }
+    else {
+      testEnemy.wander();
+    }
     testEnemy.display();
   }
 
