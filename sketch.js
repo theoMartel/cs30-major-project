@@ -48,7 +48,7 @@ let introductionScene;
 let spaceship;
 
 //Game State Variables
-let gameState = "play";
+let gameState = "startScreen";
 
 //Player Variables  
 let player = {
@@ -502,7 +502,7 @@ function findWalls() {
 function introductionAnimation() {
   spaceshipWidth = 405;
   spaceshipHeight = 160;
-  spaceshipSpeedX = 2;
+  spaceshipSpeedX = 1.85;
   spaceshipSpeedY = 0.5;
 
   if(gameState === "introduction") {
