@@ -27,6 +27,10 @@ let spaceshipSpeedX;
 let spaceshipSpeedY;
 let spaceshipWidth;
 let spaceshipHeight;
+let dialogueX;
+let dialogueY;
+let dialogueWidth;
+let dialogueHeight;
 
 //Loading Assets
 let startFont;
@@ -46,9 +50,10 @@ let playerLeft;
 let playerRight;
 let introductionScene;
 let spaceship;
+let panicked;
 
 //Game State Variables
-let gameState = "play";
+let gameState = "startScreen";
 
 //Player Variables  
 let player = {
@@ -131,7 +136,6 @@ class Enemy {
   playerDistance() {
     let screenX = this.x * TILE_SIZE + gridLocationX;
     let screenY = this.x + TILE_SIZE + gridLocationY;
-    console.log(screenX,screenY);
     return dist(screenX,screenY,player.x,player.y) < this.detectDistance;
   }
   
@@ -181,6 +185,7 @@ async function setup() {
   wallTile = await loadImage("ObstructionOne.png");
   introductionScene = await loadImage("introductionScene.png");
   spaceship = await loadImage("spaceship.png");
+  panicked = await loadImage("panicked.png");
 
   startFont = await loadFont("startFont.ttf");
   
@@ -292,17 +297,20 @@ function movePlayer() {
 
 //Creates Player
 function drawPlayer() {
-  if (playerDirection === "north") {
-    image(playerUp,player.x - playerUp.width/2,player.y - playerUp.width/2,player.size,player.size);
-  }
-  else if (playerDirection === "south") {
-    image(playerDown,player.x - playerUp.width/2,player.y - playerUp.width/2,player.size,player.size);
-  }
-  else if (playerDirection === "east") {
-    image(playerRight,player.x - playerUp.width/2,player.y - playerUp.width/2,player.size,player.size);
-  }
-  else if (playerDirection === "west") {
-    image(playerLeft,player.x - playerUp.width/2,player.y - playerUp.width/2,player.size,player.size);
+  if(gameState === "play") {
+
+    if (playerDirection === "north") {
+      image(playerUp,player.x - playerUp.width/2,player.y - playerUp.width/2,player.size,player.size);
+    }
+    else if (playerDirection === "south") {
+      image(playerDown,player.x - playerUp.width/2,player.y - playerUp.width/2,player.size,player.size);
+    }
+    else if (playerDirection === "east") {
+      image(playerRight,player.x - playerUp.width/2,player.y - playerUp.width/2,player.size,player.size);
+    }
+    else if (playerDirection === "west") {
+      image(playerLeft,player.x - playerUp.width/2,player.y - playerUp.width/2,player.size,player.size);
+    }
   }
 
 }
@@ -531,6 +539,17 @@ function introductionAnimation() {
   spaceshipSpeedX = 1.85;
   spaceshipSpeedY = 0.5;
 
+  dialogueX = 350;
+  dialogueY = height - 200;
+  dialogueWidth = 153;
+  dialogueHeight = 188;
+
+  let portraitX = 425;
+  let portraitY = height - 105;
+  let portraitWidth = 425;
+  let portraitHeight = 215;
+  
+
   if(gameState === "introduction") {
     image(introductionScene, 0, 0, width, height);
     image(spaceship,spaceshipX, spaceshipY, spaceshipWidth, spaceshipHeight);
@@ -538,6 +557,12 @@ function introductionAnimation() {
     if(spaceshipX < width/4) {
       spaceshipX += spaceshipSpeedX;
       spaceshipY += spaceshipSpeedY;
+      
     }
+    if(spaceshipX >= width/4) {
+      square(portraitX, portraitY, portraitHeight);
+      image(panicked,dialogueX, dialogueY, dialogueWidth, dialogueHeight);
+    }
+
   }
 }
