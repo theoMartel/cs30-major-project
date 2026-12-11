@@ -66,7 +66,7 @@ let footsteps = [];
 let levelOne = [];
 let cols;
 let rows;
-let levelSize = 250;
+let levelSize = 50;
 const TILE_SIZE = 150;
 let gridLocationX = -(levelSize/2* TILE_SIZE);
 let gridLocationY = -(levelSize/2 * TILE_SIZE);
@@ -79,14 +79,14 @@ let wallLocation = {
 };
 
 // enemies
-let testEnemy;
+let enemies = [];
 
 class Enemy {
   constructor(x,y,speed,size) {
     this.x = x;
     this.y = y;
     this.walkSpeed = speed;
-    this.chargeSpeed = speed*2;
+    this.chargeSpeed = speed*5;
     this.size = size;
     this.detectDistance = 300;
     this.waitTime = 500;
@@ -94,6 +94,11 @@ class Enemy {
     this.direction = random(1,5);
     this.angle = 0;
     this.distance;
+    this.screenX;
+    this.screenY;
+    this.diffX;
+    this.diffY;
+
 
   }
   display() {
@@ -129,23 +134,38 @@ class Enemy {
     }
   }
   playerDistance() {
-    let screenX = this.x * TILE_SIZE + gridLocationX;
-    let screenY = this.x + TILE_SIZE + gridLocationY;
-    console.log(screenX,screenY);
-    return dist(screenX,screenY,player.x,player.y) < this.detectDistance;
+    this.screenX = this.x * TILE_SIZE + gridLocationX;
+    this.screenY = this.y * TILE_SIZE + gridLocationY;
+
+    this.diffX = player.x - this.screenX;
+    this.diffY = player.y - this.screenY;
+
+    return dist(this.screenX,this.screenY,player.x,player.y);
   }
   
   charge() {
-    let diffX = player.x - this.x;
-    let diffY = player.y - this.y;
 
-    this.angle = Math.atan2(diffY,diffX);
+    this.angle = Math.atan2(this.diffY,this.diffX);
     let dx = Math.cos(this.angle) * this.chargeSpeed;
     let dy = Math.sin(this.angle) * this.chargeSpeed;
 
-    this.x += dx;
-    this.y += dy;
+    this.detectDistance = 500;
+    if (testEnemy.playerDistance() >= 5) {
+      this.x += dx;
+      this.y += dy;
+    }
     
+  }
+
+  update() {
+    if (this.playerDistance() <= this.detectDistance) {
+      this.charge();
+    }
+    else {
+      this.wander();
+      this.detectDistance = 300;
+    }
+    this.display();
   }
 
 }
@@ -184,7 +204,6 @@ async function setup() {
 
   startFont = await loadFont("startFont.ttf");
   
-  testEnemy = new Enemy(130,130,0.01,30);
 }
 
 //Draw Function
@@ -201,13 +220,9 @@ function draw() {
     drawTiles();
     movePlayer();
     drawPlayer();
-    if (testEnemy.playerDistance()) {
-      testEnemy.charge();
+    for (let enemy of enemies) {
+      enemy.update();
     }
-    else {
-      testEnemy.wander();
-    }
-    testEnemy.display();
   }
 
 }
@@ -314,24 +329,24 @@ function generateTiles(cols,rows) {
     for (let y = 0; y < rows; y++) {
       array.push([]);
       for (let x = 0; x < cols; x++) {
-        let colour = random(100);
-        if (colour < 85) {
-          let tileType = random(100);
-          if (tileType < 55) {
+        let terrain = random(100);
+        if (terrain < 85) {
+          let groundType = random(100);
+          if (groundType < 55) {
             array[y].push(0);
 
           }
-          else if (tileType < 65) {
+          else if (groundType < 65) {
             array[y].push(0.1);
           }
-          else if (tileType < 75) {
+          else if (groundType < 75) {
             array[y].push(0.2);
           }
           else {
             array[y].push(0.3);
           }
         }
-        else {
+        else  if (terrain < 95){
           let wallType = random(100);
           if (wallType < 25) {
             array[y].push(1);
@@ -345,6 +360,9 @@ function generateTiles(cols,rows) {
           else {
             array[y].push(4);
           }
+        }
+        else {
+          array[y].push(-1);
         }
         if (x === 0 || y === 0 || x === cols - 1 || y === rows - 1) {
           array[y].pop();
@@ -366,6 +384,7 @@ function drawTiles() {
         let locationX = x * TILE_SIZE + gridLocationX;
         let locationY =  y * TILE_SIZE + gridLocationY;
         if (locationX <= width && locationX >= -TILE_SIZE && locationY <= height && locationY >= -TILE_SIZE) {
+          // draw all the kinds of walls
           if (levelOne[y][x] === 1) {
             image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
             image(redBoulderOne,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
@@ -382,6 +401,7 @@ function drawTiles() {
             image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
             image(redBoulderFour,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
+          // draw all the kinds of floors
           else  if (levelOne[y][x] === 0) {
             image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
           }
@@ -393,6 +413,23 @@ function drawTiles() {
           }
           else if (levelOne[y][x] === 0.3) {
             image(redDustTileFour,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+          }
+          // place enemies
+          else if (levelOne[y][x] === -1) {
+            image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
+            text("enemyTile",x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY);
+            let enemyTileCounter;
+            for (let i of levelOne) {
+              console.log(i);
+              if (i === -1) {
+                enemyTileCounter++;
+              }
+            }
+            if (enemies.length <= enemyTileCounter) {
+              let newEnemy = new Enemy(x * TILE_SIZE + gridLocationX,y * TILE_SIZE + gridLocationY,0.01,50);
+              enemies.push(newEnemy);
+              console.log("pushedEnemy");
+            }
           }
         }
       }
