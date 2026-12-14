@@ -51,6 +51,7 @@ let playerRight;
 let introductionScene;
 let spaceship;
 let panicked;
+let dialogueFont;
 
 //Game State Variables
 let gameState = "startScreen";
@@ -209,6 +210,7 @@ async function setup() {
   panicked = await loadImage("panicked.png");
 
   startFont = await loadFont("startFont.ttf");
+  dialogueFont = await loadFont("dialogueFont.ttf");
   
 }
 
@@ -586,12 +588,16 @@ function introductionAnimation() {
   let portraitY = height - 105;
   let portraitWidth = 425;
   let portraitHeight = 215;
+  let dialogueRectWidth = 700;
+  let dialogueRectHeight = 237;
+  let dialogueRectY = height-94;
+  let dialogueRectX = 875;
   
-
+  
   if(gameState === "introduction") {
     image(introductionScene, 0, 0, width, height);
     image(spaceship,spaceshipX, spaceshipY, spaceshipWidth, spaceshipHeight);
-
+    
     if(spaceshipX < width/4) {
       spaceshipX += spaceshipSpeedX;
       spaceshipY += spaceshipSpeedY;
@@ -600,7 +606,23 @@ function introductionAnimation() {
     if(spaceshipX >= width/4) {
       square(portraitX, portraitY, portraitHeight);
       image(panicked,dialogueX, dialogueY, dialogueWidth, dialogueHeight);
+      
+      stroke('#65DFFF');
+      strokeWeight(4);
+      rect(dialogueRectX,dialogueRectY,dialogueRectWidth, dialogueRectHeight);
+      crashLandingText();
     }
-
+    
   }
+}
+
+function crashLandingText { 
+  let dialogueTextX = 875;
+  let dialogueTextY = height-50;
+  let dialogueMaxWidth = 700;
+  let dialogueMaxHeight = 237;
+  
+  textFont(dialogueFont);
+  textSize(15);
+  text("*BEEP* *BEEP*... MAYDAY..MAYDAY... THIS IS LT. ARCHER DISPATCHING IMMEDIATE CRASH LANDING ON PLANET DX - 1011.", dialogueTextX, dialogueTextY, dialogueMaxWidth, dialogueMaxHeight); 
 }
