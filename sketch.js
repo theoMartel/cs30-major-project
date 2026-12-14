@@ -54,7 +54,7 @@ let panicked;
 let dialogueFont;
 
 //Game State Variables
-let gameState = "startScreen";
+let gameState = "play";
 
 //Player Variables  
 let player = {
@@ -89,13 +89,15 @@ let enemies = [];
 
 class Enemy {
   constructor(x,y,speed,size) {
-    this.x = x;
-    this.y = y;
+    this.xTile = x;
+    this.yTile = y;
+    this.x = x  * TILE_SIZE;
+    this.y = y  * TILE_SIZE;
     this.walkSpeed = speed;
-    this.chargeSpeed = speed*5;
+    this.chargeSpeed = speed*2;
     this.size = size;
-    this.detectDistance = 300;
-    this.waitTime = 500;
+    this.detectDistance = 200;
+    this.waitTime = random(500,1000);
     this.sit = false;
     this.direction = random(1,5);
     this.angle = 0;
@@ -109,13 +111,13 @@ class Enemy {
   }
   display() {
     fill("black");
-    circle(this.x * TILE_SIZE + gridLocationX,this.y * TILE_SIZE + gridLocationY,this.size);
+    circle(this.x + gridLocationX,this.y + gridLocationY,this.size);
   }
 
   wander() {
     if (millis() > this.waitTime && this.sit === false) {
       this.direction = floor(random(1,5));
-      this.waitTime += 1000;
+      this.waitTime += random(200,1500);
       this.sit = true;
     }
     if (this.sit === false) {
@@ -135,28 +137,23 @@ class Enemy {
     else  if (this.sit === true) {
       if (millis() > this.waitTime) {
         this.sit = false;
-        this.waitTime += 2000;
+        this.waitTime += random(200,1500);
       }
     }
   }
   playerDistance() {
-    this.screenX = this.x * TILE_SIZE + gridLocationX;
-    this.screenY = this.y * TILE_SIZE + gridLocationY;
-
-    this.diffX = player.x - this.screenX;
-    this.diffY = player.y - this.screenY;
-
-    return dist(this.screenX,this.screenY,player.x,player.y);
+    return dist(this.x + gridLocationX,this.y + gridLocationY,player.x,player.y);
   }
   
   charge() {
+    this.diffX = player.x - (this.x + gridLocationX);
+    this.diffY = player.y - (this.y + gridLocationY);
 
     this.angle = Math.atan2(this.diffY,this.diffX);
     let dx = Math.cos(this.angle) * this.chargeSpeed;
     let dy = Math.sin(this.angle) * this.chargeSpeed;
 
-    this.detectDistance = 500;
-    if (testEnemy.playerDistance() >= 5) {
+    if (this.playerDistance() >= 20) {
       this.x += dx;
       this.y += dy;
     }
@@ -166,12 +163,16 @@ class Enemy {
   update() {
     if (this.playerDistance() <= this.detectDistance) {
       this.charge();
+      this.detectDistance = 300;
     }
     else {
       this.wander();
-      this.detectDistance = 300;
+      this.detectDistance = 200;
     }
-    this.display();
+
+    if (this.x + gridLocationX > 0 && this.x + gridLocationX < width && this.y + gridLocationY > 0 && this.y + gridLocationY < height) {
+      this.display();
+    }
   }
 
 }
@@ -221,7 +222,7 @@ function draw() {
   if (gameState === "startAnimation") {
     startAnimation();
   }
-  if(gameState === "introduction") {
+  else if(gameState === "introduction") {
     introductionAnimation();
   }
   else  {
@@ -357,7 +358,7 @@ function generateTiles(cols,rows) {
             array[y].push(0.3);
           }
         }
-        else  if (terrain < 95){
+        else  if (terrain < 98){
           let wallType = random(100);
           if (wallType < 25) {
             array[y].push(1);
@@ -373,7 +374,9 @@ function generateTiles(cols,rows) {
           }
         }
         else {
-          array[y].push(-1);
+          array[y].push(0);
+          let newEnemy = new Enemy(x,y,4,50);
+          enemies.push(newEnemy);
         }
         if (x === 0 || y === 0 || x === cols - 1 || y === rows - 1) {
           array[y].pop();
@@ -424,23 +427,6 @@ function drawTiles() {
           }
           else if (levelOne[y][x] === 0.3) {
             image(redDustTileFour,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
-          }
-          // place enemies
-          else if (levelOne[y][x] === -1) {
-            image(redDustTile,x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY,TILE_SIZE,TILE_SIZE);
-            text("enemyTile",x * TILE_SIZE + gridLocationX, y * TILE_SIZE + gridLocationY);
-            let enemyTileCounter;
-            for (let i of levelOne) {
-              console.log(i);
-              if (i === -1) {
-                enemyTileCounter++;
-              }
-            }
-            if (enemies.length <= enemyTileCounter) {
-              let newEnemy = new Enemy(x * TILE_SIZE + gridLocationX,y * TILE_SIZE + gridLocationY,0.01,50);
-              enemies.push(newEnemy);
-              console.log("pushedEnemy");
-            }
           }
         }
       }
