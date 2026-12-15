@@ -87,6 +87,9 @@ let wallLocation = {
 // enemies
 let enemies = [];
 
+let bullets = [];
+
+
 class Enemy {
   constructor(x,y,speed,size) {
     this.xTile = x;
@@ -176,7 +179,39 @@ class Enemy {
   }
 
 }
-
+class Bullet {
+  constructor(x,y,mouseX,mouseY) {
+    this.x = x;
+    this.y = y;
+    this.mouseX = mouseX;
+    this.mouseY = mouseY;
+    this.xDiff = this.x - this.mouseX;
+    this.yDiff = this.y - this.mouseY;
+    this.diameter = 10;
+    this.speed = 10;
+    this.angle;
+    this.dx;
+    this.dy;
+    this.getDirection();
+  }
+  display() {
+    fill("#00F0FF");
+    circle(this.x,this.y,this.diameter);
+    noFill();
+    stroke("#3445FB");
+    circle(this.x,this.y,this.diameter);
+    stroke("black");
+  }
+  getDirection() {
+    this.angle = Math.atan2(this.yDiff,this.xDiff);
+    this.dx = Math.cos(this.angle) * this.speed;
+    this.dy = Math.sin(this.angle) * this.speed;
+  }
+  move() {
+    this.x -= this.dx;
+    this.y -= this.dy;
+  }
+}
 //Setup Function
 async function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -231,6 +266,10 @@ function draw() {
     drawPlayer();
     for (let enemy of enemies) {
       enemy.update();
+    }
+    for (let bullet of bullets) {
+      bullet.move();
+      bullet.display();
     }
   }
 
@@ -435,6 +474,13 @@ function drawTiles() {
   }
 }
 
+
+function mousePressed() {
+  if (gameState === "play") {
+    let newBullet = new Bullet(player.x,player.y,mouseX,mouseY);
+    bullets.push(newBullet);
+  }
+}
 //Creates start screen and holds the functions to display start screen
 function startScreen() {
   if(gameState === "startScreen") {
@@ -602,7 +648,7 @@ function introductionAnimation() {
   }
 }
 
-function crashLandingText { 
+function crashLandingText() { 
   let dialogueTextX = 875;
   let dialogueTextY = height-50;
   let dialogueMaxWidth = 700;
