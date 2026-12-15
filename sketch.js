@@ -54,7 +54,7 @@ let panicked;
 let dialogueFont;
 
 //Game State Variables
-let gameState = "play";
+let gameState = "startScreen";
 
 //Player Variables  
 let player = {
@@ -605,6 +605,8 @@ function findWalls() {
     wallLocation.west = false;
   }
 }
+
+//Begins and plays the start animation with the spaceship
 function introductionAnimation() {
   spaceshipWidth = 405;
   spaceshipHeight = 160;
@@ -636,11 +638,15 @@ function introductionAnimation() {
       
     }
     if(spaceshipX >= width/4) {
+      fill("'#3a0794'");
+      strokeWeight(4);
+      stroke('#65DFFF');
       square(portraitX, portraitY, portraitHeight);
       image(panicked,dialogueX, dialogueY, dialogueWidth, dialogueHeight);
       
       stroke('#65DFFF');
       strokeWeight(4);
+      fill('#3a0794');
       rect(dialogueRectX,dialogueRectY,dialogueRectWidth, dialogueRectHeight);
       crashLandingText();
     }
@@ -648,7 +654,9 @@ function introductionAnimation() {
   }
 }
 
+//Makes the text go in the text box
 function crashLandingText() { 
+  let textState = "emergency";
   let dialogueTextX = 875;
   let dialogueTextY = height-50;
   let dialogueMaxWidth = 700;
@@ -656,5 +664,25 @@ function crashLandingText() {
   
   textFont(dialogueFont);
   textSize(15);
-  text("*BEEP* *BEEP*... MAYDAY..MAYDAY... THIS IS LT. ARCHER DISPATCHING IMMEDIATE CRASH LANDING ON PLANET DX - 1011.", dialogueTextX, dialogueTextY, dialogueMaxWidth, dialogueMaxHeight); 
+  textButton();
+
+  if(textState === "emergency") {
+    strokeWeight(4);
+    stroke('#65DFFF');
+    fill('#3a0794');
+    text("*BEEP* *BEEP*... MAYDAY..MAYDAY... THIS IS LT. ARCHER DISPATCHING IMMEDIATE CRASH LANDING ON PLANET DX - 1011.", dialogueTextX, dialogueTextY, dialogueMaxWidth, dialogueMaxHeight); 
+  }
+}
+
+// A button used to change dialogue
+function textButton() {
+  let textButtonX = 1175;
+  let textButtonY = height - 15;
+  let textButtonWidth = 25;
+  let textButtonHeight = 15;
+
+  noStroke();
+  fill("grey");
+  rect(textButtonX, textButtonY, textButtonWidth, textButtonHeight);
+
 }
