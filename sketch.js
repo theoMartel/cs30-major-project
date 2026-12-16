@@ -54,7 +54,7 @@ let panicked;
 let dialogueFont;
 
 //Game State Variables
-let gameState = "startScreen";
+let gameState = "play";
 
 //Player Variables  
 let player = {
@@ -180,7 +180,7 @@ class Enemy {
 
 }
 class Bullet {
-  constructor(x,y,mouseX,mouseY) {
+  constructor(x,y,mouseX,mouseY,index) {
     this.x = x;
     this.y = y;
     this.mouseX = mouseX;
@@ -192,6 +192,7 @@ class Bullet {
     this.angle;
     this.dx;
     this.dy;
+    this.index = index;
     this.getDirection();
   }
   display() {
@@ -210,6 +211,21 @@ class Bullet {
   move() {
     this.x -= this.dx;
     this.y -= this.dy;
+  }
+  checkCollision() {
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      let ex = enemies[i].x + gridLocationX;
+      let ey = enemies[i].y + gridLocationY;
+
+      let hit = collideCircleCircle(this.x,this.y,this.diameter,ex,ey,enemies[i].size);
+      if (hit) {
+        enemies.splice(i,1);
+        return true;
+      }
+    }
+    if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
+      return true;
+    }
   }
 }
 //Setup Function
@@ -267,9 +283,13 @@ function draw() {
     for (let enemy of enemies) {
       enemy.update();
     }
-    for (let bullet of bullets) {
-      bullet.move();
-      bullet.display();
+    for (let i = bullets.length -1; i >= 0; i--) {
+      let b = bullets[i];
+      b.move();
+      b.display();
+      if (b.checkCollision()) {
+        bullets.splice(this.index,1);
+      }
     }
   }
 
@@ -477,7 +497,8 @@ function drawTiles() {
 
 function mousePressed() {
   if (gameState === "play") {
-    let newBullet = new Bullet(player.x,player.y,mouseX,mouseY);
+    let index = bullets.length;
+    let newBullet = new Bullet(player.x,player.y,mouseX,mouseY,index);
     bullets.push(newBullet);
   }
 }
