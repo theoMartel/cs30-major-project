@@ -54,7 +54,8 @@ let panicked;
 let dialogueFont;
 
 //Game State Variables
-let gameState = "play";
+let gameState = "startScreen";
+let textState = "emergency";
 
 //Player Variables  
 let player = {
@@ -725,7 +726,6 @@ function introductionAnimation() {
 
 //Makes the text go in the text box
 function crashLandingText() { 
-  let textState = "emergency";
   let dialogueTextX = 875;
   let dialogueTextY = height-50;
   let dialogueMaxWidth = 700;
@@ -741,6 +741,13 @@ function crashLandingText() {
     fill('#3a0794');
     text("*BEEP* *BEEP*... MAYDAY..MAYDAY... THIS IS LT. ARCHER DISPATCHING IMMEDIATE CRASH LANDING ON PLANET DX - 1011.", dialogueTextX, dialogueTextY, dialogueMaxWidth, dialogueMaxHeight); 
   }
+  if(textState === "crash") {
+    strokeWeight(4);
+    stroke('#65DFFF');
+    fill('#3a0794');
+    text("......S....*STATIC*...O...*STATIC*....S.....", dialogueTextX, dialogueTextY, dialogueMaxWidth, dialogueMaxHeight); 
+
+  }
 }
 
 // A button used to change dialogue
@@ -749,9 +756,22 @@ function textButton() {
   let textButtonY = height - 15;
   let textButtonWidth = 25;
   let textButtonHeight = 15;
+  let hit = false;
 
+  push();
   noStroke();
   fill("grey");
   rect(textButtonX, textButtonY, textButtonWidth, textButtonHeight);
+  pop();
+  
+  hit = collidePointRect(mouseX, mouseY,textButtonX-textButtonWidth/2, textButtonY - textButtonHeight/2, textButtonWidth, textButtonHeight);
+
+  if(textState === "emergency" && hit && mouseIsPressed) {
+    textState = "crash";
+  }
+
+  if(textState === "crash" && hit && mouseIsPressed) {
+    gameState = "play";
+  }
 
 }
