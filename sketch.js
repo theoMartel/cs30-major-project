@@ -89,7 +89,6 @@ let enemies = [];
 
 let bullets = [];
 
-
 class Enemy {
   constructor(x,y,speed,size) {
     this.xTile = x;
@@ -179,6 +178,7 @@ class Enemy {
   }
 
 }
+
 class Bullet {
   constructor(x,y,mouseX,mouseY,index) {
     this.x = x;
@@ -226,6 +226,12 @@ class Bullet {
     if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
       return true;
     }
+  }
+}
+
+class Boss extends Enemy{
+  constructor() {
+
   }
 }
 //Setup Function
@@ -278,6 +284,7 @@ function draw() {
   }
   else  {
     drawTiles();
+    drawMiniMap();
     movePlayer();
     drawPlayer();
     for (let enemy of enemies) {
@@ -494,7 +501,48 @@ function drawTiles() {
   }
 }
 
-
+function drawMiniMap() {
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      let miniTileSize = 25;
+      let locationX = x * miniTileSize;
+      let locationY =  y * miniTileSize;
+      if (locationX <= 250 && locationX >= 100 && locationY <= 250 && locationY >= 100) {
+        // draw all the kinds of walls
+        if (levelOne[y][x] === 1) {
+          image(redDustTile,x * miniTileSize, y * miniTileSize,miniTileSize,miniTileSize);
+          image(redBoulderOne,x * miniTileSize, y * miniTileSize,miniTileSize,miniTileSize);
+        }
+        else if (levelOne[y][x] === 2){
+          image(redDustTile,x * miniTileSize, y * miniTileSize,miniTileSize,miniTileSize);
+          image(redBoulderTwo,x * miniTileSize, y * miniTileSize,miniTileSize,miniTileSize);
+        }
+        else if (levelOne[y][x] === 3) {
+          image(redDustTile,x * miniTileSize, y * miniTileSize,miniTileSize,miniTileSize);
+          image(redBoulderThree,x * miniTileSize, y * miniTileSize,miniTileSize,miniTileSize);
+        }
+        else if (levelOne[y][x] === 4) {
+          image(redDustTile,x * miniTileSize, y * miniTileSize,miniTileSize,miniTileSize);
+          image(redBoulderFour,x * miniTileSize, y * miniTileSize,miniTileSize,miniTileSize);
+        }
+        // draw all the kinds of floors
+        else  if (levelOne[y][x] === 0) {
+          image(redDustTile,x * miniTileSize, y * miniTileSize,miniTileSize,miniTileSize);
+        }
+        else  if (levelOne[y][x] === 0.1) {
+          image(redDustTileTwo,x * miniTileSize, y * miniTileSize,miniTileSize,miniTileSize);
+        }
+        else  if (levelOne[y][x] === 0.2) {
+          image(redDustTileThree,x * miniTileSize, y * miniTileSize,miniTileSize,miniTileSize);
+        }
+        else if (levelOne[y][x] === 0.3) {
+          image(redDustTileFour,x * miniTileSize, y * miniTileSize,miniTileSize,miniTileSize);
+        }
+      }
+    }
+      
+  }
+}
 function mousePressed() {
   if (gameState === "play") {
     let index = bullets.length;
