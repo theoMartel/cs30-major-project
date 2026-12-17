@@ -549,6 +549,27 @@ function mousePressed() {
     let newBullet = new Bullet(player.x,player.y,mouseX,mouseY,index);
     bullets.push(newBullet);
   }
+
+  else if (gameState === "introduction" && spaceshipX >= width / 4) {
+    let textButtonX = 1175;
+    let textButtonY = height - 15;
+    let textButtonWidth = 25;
+    let textButtonHeight = 15;
+    
+    let hit = collidePointRect(mouseX, mouseY,textButtonX - textButtonWidth / 2,textButtonY - textButtonHeight / 2,textButtonWidth, textButtonHeight
+    );
+
+    if (hit) {
+      if (textState === "emergency") {
+        textState = "crash";
+      } else if (textState === "crash") {
+        gameState = "play";
+      }
+    }
+  }
+
+  
+
 }
 //Creates start screen and holds the functions to display start screen
 function startScreen() {
@@ -753,24 +774,16 @@ function crashLandingText() {
 function textButton() {
   let textButtonX = 1175;
   let textButtonY = height - 15;
-  let textButtonWidth = 25;
-  let textButtonHeight = 15;
+  let textButtonWidth = 50;
+  let textButtonHeight = 30;
   let hit = false;
 
   push();
-  noStroke();
+  stroke("black");
   fill("grey");
   rect(textButtonX, textButtonY, textButtonWidth, textButtonHeight);
   pop();
   
   hit = collidePointRect(mouseX, mouseY,textButtonX-textButtonWidth/2, textButtonY - textButtonHeight/2, textButtonWidth, textButtonHeight);
-
-  if(textState === "emergency" && hit && mouseIsPressed) {
-    textState = "crash";
-  }
-
-  if(textState === "crash" && hit && mouseIsPressed) {
-    gameState = "play";
-  }
 
 }
