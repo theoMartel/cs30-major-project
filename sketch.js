@@ -403,57 +403,56 @@ function drawPlayer() {
 
 //Generates tile locations in array
 function generateTiles(cols,rows) {
-  if(gameState === "play") {
-    let array = [];
-    for (let y = 0; y < rows; y++) {
-      array.push([]);
-      for (let x = 0; x < cols; x++) {
-        let terrain = random(100);
-        if (terrain < 85) {
-          let groundType = random(100);
-          if (groundType < 55) {
-            array[y].push(0);
+  let array = [];
+  for (let y = 0; y < rows; y++) {
+    array.push([]);
+    for (let x = 0; x < cols; x++) {
+      let terrain = random(100);
+      if (terrain < 85) {
+        let groundType = random(100);
+        if (groundType < 55) {
+          array[y].push(0);
 
-          }
-          else if (groundType < 65) {
-            array[y].push(0.1);
-          }
-          else if (groundType < 75) {
-            array[y].push(0.2);
-          }
-          else {
-            array[y].push(0.3);
-          }
         }
-        else  if (terrain < 98){
-          let wallType = random(100);
-          if (wallType < 25) {
-            array[y].push(1);
-          }
-          else if (wallType < 50) {
-            array[y].push(2);
-          }
-          else if (wallType < 75) {
-            array[y].push(3);
-          }
-          else {
-            array[y].push(4);
-          }
+        else if (groundType < 65) {
+          array[y].push(0.1);
+        }
+        else if (groundType < 75) {
+          array[y].push(0.2);
         }
         else {
-          array[y].push(0);
-          let newEnemy = new Enemy(x,y,4,50);
-          enemies.push(newEnemy);
-        }
-        if (x === 0 || y === 0 || x === cols - 1 || y === rows - 1) {
-          array[y].pop();
-          array[y].push(1);
+          array[y].push(0.3);
         }
       }
+      else  if (terrain < 98){
+        let wallType = random(100);
+        if (wallType < 25) {
+          array[y].push(1);
+        }
+        else if (wallType < 50) {
+          array[y].push(2);
+        }
+        else if (wallType < 75) {
+          array[y].push(3);
+        }
+        else {
+          array[y].push(4);
+        }
+      }
+      else {
+        array[y].push(0);
+        let newEnemy = new Enemy(x,y,4,50);
+        enemies.push(newEnemy);
+      }
+      if (x === 0 || y === 0 || x === cols - 1 || y === rows - 1) {
+        array[y].pop();
+        array[y].push(1);
+      }
     }
-    return array;
-    
   }
+  return array;
+    
+  
 }
 
 //Draws tiles based off Array
